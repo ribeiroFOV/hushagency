@@ -1,0 +1,2 @@
+import { useEffect, useRef } from 'react';
+export function Planet(){const ref=useRef<HTMLDivElement>(null);useEffect(()=>{let cleanup:(()=>void)|undefined;let cancelled=false;void import('@/lib/hush/scene').then(({mountPlanet})=>{if(cancelled||!ref.current)return;try{cleanup=mountPlanet(ref.current);}catch(error){console.error('HUSH: WebGL indisponível',error);}});return()=>{cancelled=true;cleanup?.();};},[]);return <div ref={ref} className="planet-canvas" aria-hidden="true"/>;}
